@@ -21,8 +21,10 @@ services:
     # Use "forwardPorts" in **devcontainer.json** to forward an app port locally.
     # (Adding the "ports" property to this file will not forward from a Codespace.)
     depends_on:
-    # - selenium
-    - postgres
+      # - selenium
+      - postgres
+    ports:
+      - "3000:3000"
 
   # selenium:
   #   image: selenium/standalone-chromium
@@ -30,6 +32,8 @@ services:
 
   postgres:
     image: postgres:16.2
+    ports:
+      - "5433:5432" # Avoid conflict with host PostgreSQL
     restart: unless-stopped
     networks:
     - default
